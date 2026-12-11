@@ -1,63 +1,73 @@
-import { useState } from "react";
+import { useEffect, useState } from 'react';
 
-const files = import.meta.glob('../../content/creations/*.json', { eager: true });
+const CSV_URL = 'https://docs.google.com/spreadsheets/d/1PFFQRBrA71ytORIXrlPeCKZq9R5ob1--DuyDEapASxs/export?format=csv';
 
-const creations = Object.values(files).map((mod) => mod.default || mod);
+function driveToDirect(link = '') {
+  // Google Form donne un lien drive.google.com/file/d/ID/view -> on le transforme en image affichable
+  const m = link.match(/\/d\/([^/]+)/);
+  if (m) return `https://drive.google.com/uc?export=view&id=${m[1]}`;
+  return link;
+}
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [], cur = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (c === '"') { inQ = !inQ; }
+    else if (c === ',' && !inQ) { row.push(cur); cur = ''; }
+    else if (c === '\n' && !inQ) { row.push(cur); rows.push(row); row = []; cur = ''; }
+    else if (c !== '\r') cur += c;
+  }
+  if (cur) { row.push(cur); rows.push(row); }
+  return rows;
+}
 
 export default function Creations() {
-  const [filter, setFilter] = useState("Tous");
+  const [items, setItems] = useState([]);
+  const [filter, setFilter] = useState('Tous');
 
-  const categories = ["Tous", "Robe", "Pagne", "Homme", "Enfant", "Mariage", "Soirée"];
+  useEffect(() => {
+    fetch(CSV_URL).then(r => r.text()).then(text => {
+      const rows = parseCSV(text).slice(1); // on saute l'entête
+      const data = rows.filter(r => r[1]).map((r, i) => ({
+        id: i,
+        title: r[1] || '',
+        category: r[2] || 'Robe',
+        price: r[3] || '',
+        image: driveToDirect(r[4] || ''),
+      }));
+      setItems(data.reverse()); // les plus récentes d'abord
+    });
+  }, []);
 
-  const filtered = filter === "Tous"
-    ? creations
-    : creations.filter((c) => c.category === filter);
+  const cats = ['Tous', 'Robe', 'Pagne', 'Homme', 'Enfant', 'Mariage', 'Soirée'];
+  const shown = filter === 'Tous' ? items : items.filter(x => x.category === filter);
 
   return (
-    <section>
-      <h2>Nos Créations</h2>
-      <p style={{ textAlign: "center", marginBottom: "20px" }}>
-        Découvrez les dernières créations de SBL
-      </p>
-
-      <div style={{ display: "flex", gap: "10px", justifyContent: "center", flexWrap: "wrap", marginBottom: "25px" }}>
-        {categories.map((cat) => (
-          <button
-            key={cat}
-            onClick={() => setFilter(cat)}
-            className={filter === cat ? "btn-gold" : "btn-outline"}
-            style={{ padding: "8px 16px", borderRadius: "20px", cursor: "pointer" }}
-          >
-            {cat}
-          </button>
+    <section id="creations" style={{ padding: '40px 20px', background: '#000', color: '#fff' }}>
+      <h2 style={{ textAlign: 'center', color: '#D4AF37' }}>Nos Créations</h2>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'center', margin: '20px 0' }}>
+        {cats.map(c => (
+          <button key={c} onClick={() => setFilter(c)} style={{ padding: '8px 14px', borderRadius: 20, border: '1px solid #D4AF37', background: filter === c ? '#D4AF37' : 'transparent', color: filter === c ? '#000' : '#fff' }}>{c}</button>
         ))}
       </div>
-
-      <div className="grid">
-        {filtered.length === 0 ? (
-          <p style={{ textAlign: "center" }}>Aucune création pour le moment. Revenez bientôt !</p>
-        ) : (
-          filtered.map((c, i) => (
-            <div key={i} className="card">
-              <img
-                src={c.image}
-                alt={c.title}
-                style={{ width: "100%", height: "250px", objectFit: "cover", borderRadius: "10px" }}
-              />
-              <h3 style={{ marginTop: "10px" }}>{c.title}</h3>
-              <p>{c.category}</p>
-              <p style={{ fontWeight: "bold", color: "#C9A227" }}>{c.price} FCFA</p>
-              <a
-                className="btn-gold"
-                href={`https://wa.me/237673398425?text=Bonjour SBL, je veux la ${c.title}`}
-                style={{ display: "inline-block", marginTop: "10px" }}
-              >
-                Commander sur WhatsApp
-              </a>
+      {shown.length === 0 && <p style={{ textAlign: 'center' }}>Aucune création pour le moment. Brenda va bientôt ajouter ses robes !</p>}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill,minmax(250px,1fr))', gap: 20, maxWidth: 1000, margin: '0 auto' }}>
+        {shown.map(it => (
+          <div key={it.id} style={{ background: '#111', borderRadius: 12, overflow: 'hidden', border: '1px solid #333' }}>
+            {it.image && <img src={it.image} alt={it.title} style={{ width: '100%', height: 300, objectFit: 'cover' }} />}
+            <div style={{ padding: 15 }}>
+              <h3 style={{ margin: 0 }}>{it.title}</h3>
+              <p style={{ color: '#D4AF37', margin: '5px 0' }}>{it.category} - {it.price} FCFA</p>
+              <a href={`https://wa.me/237673398425?text=Bonjour SBL, je veux ${it.title}`} target="_blank" rel="noreferrer" style={{ display: 'block', textAlign: 'center', background: '#D4AF37', color: '#000', padding: 10, borderRadius: 8, textDecoration: 'none', fontWeight: 'bold' }}>Commander sur WhatsApp</a>
             </div>
-          ))
-        )}
+          </div>
+        ))}
       </div>
+      <p style={{ textAlign: 'center', marginTop: 30 }}>
+        <a href="https://forms.google.com" style={{ color: '#D4AF37' }}>Brenda : Ajouter une création ici</a>
+      </p>
     </section>
   );
 }
