@@ -1,4 +1,3 @@
-cat > public/admin/index.html << 'EOF'
 <!doctype html>
 <html>
 <head>
@@ -8,6 +7,28 @@ cat > public/admin/index.html << 'EOF'
 </head>
 <body>
   <script src="https://unpkg.com/decap-cms@3.0.0/dist/decap-cms.js"></script>
+  <script>
+    CMS.init({
+      config: {
+        backend: { name: 'github', repo: 'sonfackbrenda2026/sbl-site', branch: 'main' },
+        media_folder: 'public/uploads',
+        public_folder: '/uploads',
+        collections: [{
+          name: 'creations',
+          label: 'Créations',
+          folder: 'content/creations',
+          create: true,
+          slug: '{{slug}}',
+          fields: [
+            {label: 'Nom', name: 'title', widget: 'string'},
+            {label: 'Catégorie', name: 'category', widget: 'select', options: ['Robe', 'Pagne', 'Homme', 'Enfant', 'Mariage', 'Soirée']},
+            {label: 'Prix (FCFA)', name: 'price', widget: 'number'},
+            {label: 'Photo', name: 'image', widget: 'image'},
+            {label: 'Description', name: 'body', widget: 'markdown', required: false}
+          ]
+        }]
+      }
+    });
+  </script>
 </body>
 </html>
-EOF
