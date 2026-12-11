@@ -1,9 +1,0 @@
-cd ~/sbl-site
-cat > vercel.json << 'EOF'
-{
-  "rewrites": [
-    { "source": "/admin/:path*", "destination": "/admin/:path*" },
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
-}
-EOF
