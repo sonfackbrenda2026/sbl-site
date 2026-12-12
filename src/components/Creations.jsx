@@ -66,7 +66,7 @@ export default function Creations() {
         ))}
       </div>
       <p style={{ textAlign: 'center', marginTop: 30 }}>
-        <a href="https://forms.google.com" style={{ color: '#D4AF37' }}>Brenda : Ajouter une création ici</a>
+        <a href="https://docs.google.com/forms/d/1E4TbbAuOmJ3im9I4ftCPHB8bJ4Xw4RI9503-zAzCbyU/edit" style={{ color: '#D4AF37' }}>Brenda : Ajouter une création ici</a>
       </p>
     </section>
   );
