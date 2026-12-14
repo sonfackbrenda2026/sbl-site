@@ -83,10 +83,20 @@ export default function Creations() {
   };
 
   const supprimer = async (c) => {
-    if (!confirm(`Supprimer "${c.title}" ?`)) return;
-    await fetch(`/api/delete?id=${encodeURIComponent(c.url)}`, { method: 'POST' });
-    alert("Supprime");
-    load();
+    if (!confirm("Supprimer " + c.title + " ?")) return;
+    const urlASupprimer = c.image || c.url;
+    try {
+      const res = await fetch(`/api/delete?id=${encodeURIComponent(urlASupprimer)}`, { method: 'POST' });
+      const data = await res.json();
+      if (res.ok) {
+        alert("Supprime");
+        load();
+      } else {
+        alert("Erreur suppression: " + (data.error || "inconnue"));
+      }
+    } catch {
+      alert("Erreur reseau");
+    }
   };
 
   const filtered = filter === 'Tout' ? creations : creations.filter((c) => c.category === filter);
