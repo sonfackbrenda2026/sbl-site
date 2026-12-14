@@ -3,10 +3,12 @@ import { put, list } from '@vercel/blob';
 export const config = { api: { bodyParser: false } };
 
 export default async function handler(req, res) {
-  if (req.method !== 'POST') return res.status(405).end();
+  if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   try {
-    const { filename, title, price } = req.query;
-    const blob = await put(`sbl/${Date.now()}-${filename}`, req, { access: 'public' });
+    const { filename, title, price, category } = req.query;
+    const safeName = (filename || 'photo.jpg').replace(/[^a-zA-Z0-9._-]/g, '_');
+    const blob = await put(`sbl/${Date.now()}-${safeName}`, req, { access: 'public' });
+
     let creations = [];
     try {
       const { blobs } = await list({ prefix: 'creations.json' });
@@ -15,9 +17,19 @@ export default async function handler(req, res) {
         creations = await r.json();
       }
     } catch {}
-    creations.unshift({ title, price, category: 'Robe', image: blob.url, id: Date.now().toString() });
-    await put('creations.json', JSON.stringify(creations), { access: 'public' });
-    return res.status(200).json({ ok: true });
+
+    const nouvelle = {
+      title: title || 'Nouvelle creation',
+      price: price || '',
+      category: category || 'Robe',
+      image: blob.url,
+      url: blob.url,
+      id: Date.now().toString()
+    };
+
+    creations.unshift(nouvelle);
+    await put('creations.json', JSON.stringify(creations), { access: 'public', contentType: 'application/json' });
+    return res.status(200).json({ ok: true, ...nouvelle });
   } catch (e) {
     return res.status(500).json({ error: e.message });
   }
