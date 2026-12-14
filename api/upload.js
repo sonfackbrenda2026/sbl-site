@@ -5,8 +5,8 @@ export const config = { api: { bodyParser: false } };
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST only' });
   try {
-    const { filename, title, price, category } = req.query;
-    const safeName = (filename || 'photo.jpg').replace(/[^a-zA-Z0-9._-]/g, '_');
+    const { filename, title, price, category, type } = req.query;
+    const safeName = (filename || 'fichier').replace(/[^a-zA-Z0-9._-]/g, '_');
     const blob = await put(`sbl/${Date.now()}-${safeName}`, req, { access: 'public' });
 
     let creations = [];
@@ -22,6 +22,7 @@ export default async function handler(req, res) {
       title: title || 'Nouvelle creation',
       price: price || '',
       category: category || 'Robe',
+      type: type || 'image',
       image: blob.url,
       url: blob.url,
       id: Date.now().toString()

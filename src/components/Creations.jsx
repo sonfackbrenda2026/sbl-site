@@ -7,6 +7,7 @@ export default function Creations() {
   const [loading, setLoading] = useState(true);
   const [photo, setPhoto] = useState(null);
   const [preview, setPreview] = useState(null);
+  const [isVideo, setIsVideo] = useState(false);
   const [title, setTitle] = useState('');
   const [price, setPrice] = useState('');
   const [category, setCategory] = useState('Robe');
@@ -14,6 +15,12 @@ export default function Creations() {
   const [showLock, setShowLock] = useState(false);
   const [code, setCode] = useState('');
   const [filter, setFilter] = useState('Tout');
+
+  const estVideo = (url) => {
+    if (!url) return false;
+    const u = url.toLowerCase().split('?')[0];
+    return u.endsWith('.mp4') || u.endsWith('.mov') || u.endsWith('.webm') || u.endsWith('.m4v');
+  };
 
   const load = async () => {
     setLoading(true);
@@ -30,6 +37,7 @@ export default function Creations() {
           title: c.title || c.name || 'Nouvelle creation',
           price: c.price || '',
           category: c.category || 'Robe',
+          type: c.type || (estVideo(c.image || c.url) ? 'video' : 'image'),
         }));
       setCreations(mapped);
     } catch {
@@ -57,28 +65,35 @@ export default function Creations() {
     const f = e.target.files?.[0];
     if (!f) return;
     setPhoto(f);
+    setIsVideo(f.type.startsWith('video'));
     setPreview(URL.createObjectURL(f));
   };
 
   const publier = async () => {
-    if (!photo) return alert("Choisis une photo dabord");
+    if (!photo) return alert("Choisis une photo ou video dabord");
     if (!title.trim()) return alert("Mets un nom pour la robe");
     try {
+      alert("Envoi en cours, patiente...");
       const res = await fetch(
-        `/api/upload?filename=${encodeURIComponent(photo.name)}&title=${encodeURIComponent(title)}&price=${encodeURIComponent(price)}&category=${encodeURIComponent(category)}`,
+        `/api/upload?filename=${encodeURIComponent(photo.name)}&title=${encodeURIComponent(title)}&price=${encodeURIComponent(price)}&category=${encodeURIComponent(category)}&type=${isVideo ? 'video' : 'image'}`,
         { method: 'POST', body: photo }
       );
-      const data = await res.json();
+      const text = await res.text();
+      let data = {};
+      try { data = JSON.parse(text); } catch {}
       if (res.ok) {
         alert("Publie !");
         setPreview(null);
         setPhoto(null);
+        setIsVideo(false);
         setTitle('');
         setPrice('');
         load();
-      } else alert("Erreur: " + (data.error || "verifie le token dans Vercel"));
-    } catch {
-      alert("Erreur reseau, reessaie");
+      } else {
+        alert("Erreur serveur: " + res.status + " - " + (data.error || text.slice(0, 200)));
+      }
+    } catch (e) {
+      alert("Erreur reseau detail: " + e.message);
     }
   };
 
@@ -115,30 +130,34 @@ export default function Creations() {
           <p className="text-center font-bold mb-3">Bonjour Brenda, ajoute une creation</p>
           <div className="grid grid-cols-2 gap-3">
             <label className="flex flex-col items-center justify-center bg-black text-white py-4 rounded-2xl font-bold cursor-pointer active:scale-95 transition text-center">
-              <span className="text-2xl">Photo</span>
-              <span className="text-sm mt-1">Prendre une photo</span>
-              <input type="file" accept="image/*" capture="environment" className="hidden" onChange={choisirPhoto} />
+              <span className="text-2xl">Photo / Video</span>
+              <span className="text-sm mt-1">Prendre une photo ou video</span>
+              <input type="file" accept="image/*,video/*" capture="environment" className="hidden" onChange={choisirPhoto} />
             </label>
             <label className="flex flex-col items-center justify-center bg-gradient-to-r from-[#C08A3E] to-[#E8B85C] text-white py-4 rounded-2xl font-bold cursor-pointer active:scale-95 transition text-center shadow-lg">
-              <span className="text-2xl">Image</span>
-              <span className="text-sm mt-1">Dans ma galerie</span>
-              <input type="file" accept="image/*" className="hidden" onChange={choisirPhoto} />
+              <span className="text-2xl">Galerie</span>
+              <span className="text-sm mt-1">Photo ou video de la galerie</span>
+              <input type="file" accept="image/*,video/*" className="hidden" onChange={choisirPhoto} />
             </label>
           </div>
-          <p className="text-center text-xs text-gray-400 mt-2">Tu cliques, ton telephone souvre, tu choisis.</p>
+          <p className="text-center text-xs text-gray-400 mt-2">Video courte 10 a 30 secondes, en vertical.</p>
         </div>
       )}
 
       {isOwner && preview && (
         <div className="max-w-md mx-auto bg-white p-4 rounded-[24px] shadow-2xl mb-8 border">
-          <img src={preview} alt="Apercu" className="w-full h-80 object-cover rounded-[18px]" />
+          {isVideo ? (
+            <video src={preview} controls className="w-full h-80 object-cover rounded-[18px]" />
+          ) : (
+            <img src={preview} alt="Apercu" className="w-full h-80 object-cover rounded-[18px]" />
+          )}
           <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Nom de la robe ex: Robe Wax Rouge" className="w-full border-2 border-gray-100 focus:border-[#C08A3E] outline-none p-3.5 rounded-2xl mt-4" />
           <input value={price} onChange={(e) => setPrice(e.target.value)} placeholder="Prix ex: 25000" type="number" className="w-full border-2 border-gray-100 focus:border-[#C08A3E] outline-none p-3.5 rounded-2xl mt-3" />
           <select value={category} onChange={(e) => setCategory(e.target.value)} className="w-full border-2 border-gray-100 p-3.5 rounded-2xl mt-3">
             {['Robe', 'Ensemble', 'Jupe', 'Accessoire'].map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
           <button onClick={publier} className="w-full bg-black text-white p-4 rounded-2xl mt-4 font-bold">PUBLIER MA CREATION</button>
-          <button onClick={() => { setPreview(null); setPhoto(null); }} className="w-full text-sm text-gray-400 mt-2">Changer de photo</button>
+          <button onClick={() => { setPreview(null); setPhoto(null); setIsVideo(false); }} className="w-full text-sm text-gray-400 mt-2">Changer de photo / video</button>
         </div>
       )}
 
@@ -164,8 +183,13 @@ export default function Creations() {
               <button onClick={() => supprimer(c)} className="absolute top-3 right-3 z-10 bg-red-500 text-white w-8 h-8 rounded-full font-bold shadow-lg">X</button>
             )}
             <div className="relative overflow-hidden">
-              <img src={c.image} alt={c.title} className="w-full h-64 md:h-80 object-cover group-hover:scale-105 transition duration-500" />
+              {c.type === 'video' || estVideo(c.image) ? (
+                <video src={c.image} controls muted loop playsInline preload="metadata" className="w-full h-64 md:h-80 object-cover" />
+              ) : (
+                <img src={c.image} alt={c.title} className="w-full h-64 md:h-80 object-cover group-hover:scale-105 transition duration-500" />
+              )}
               <span className="absolute top-3 left-3 bg-white/90 px-3 py-1 rounded-full text-[11px] font-bold uppercase">{c.category}</span>
+              {c.type === 'video' && <span className="absolute top-3 right-3 bg-black/70 text-white px-2 py-1 rounded-full text-[11px] font-bold">VIDEO</span>}
               {c.price && <span className="absolute bottom-3 right-3 bg-[#C08A3E] text-white px-3 py-1.5 rounded-full text-sm font-bold shadow">{c.price} FCFA</span>}
             </div>
             <div className="p-4">
