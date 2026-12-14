@@ -161,7 +161,7 @@ export default function Creations() {
             <div className="p-4">
               <h3 className="font-serif font-bold text-lg leading-tight">{c.title}</h3>
               <p className="text-gray-400 text-xs mt-1">S.B.L - Fait main a Douala</p>
-              <a href={`https://wa.me/237XXXXXXXXX?text=${encodeURIComponent('Bonjour, je veux: ' + c.title)}`} className="block text-center bg-[#25D366] text-white py-2.5 rounded-full font-bold text-sm mt-3">Commander sur WhatsApp</a>
+              <a href={`https://wa.me/237673398425?text=${encodeURIComponent('Bonjour, je veux: ' + c.title)}`} className="block text-center bg-[#25D366] text-white py-2.5 rounded-full font-bold text-sm mt-3">Commander sur WhatsApp</a>
             </div>
           </div>
         ))}
