@@ -15,6 +15,7 @@ export default function Creations() {
   const [showLock, setShowLock] = useState(false);
   const [code, setCode] = useState('');
   const [filter, setFilter] = useState('Tout');
+  const [uploading, setUploading] = useState(false);
 
   const estVideo = (url) => {
     if (!url) return false;
@@ -72,15 +73,19 @@ export default function Creations() {
   const publier = async () => {
     if (!photo) return alert("Choisis une photo ou video dabord");
     if (!title.trim()) return alert("Mets un nom pour la robe");
+    if (uploading) return;
+    setUploading(true);
     try {
-      alert("Envoi en cours, patiente...");
-      const res = await fetch(
-        `/api/upload?filename=${encodeURIComponent(photo.name)}&title=${encodeURIComponent(title)}&price=${encodeURIComponent(price)}&category=${encodeURIComponent(category)}&type=${isVideo ? 'video' : 'image'}`,
-        { method: 'POST', body: photo }
-      );
-      const text = await res.text();
-      let data = {};
-      try { data = JSON.parse(text); } catch {}
+      const { upload } = await import('@vercel/blob/client');
+      const blob = await upload(photo.name, photo, {
+        access: 'public',
+        handleUploadUrl: '/api/upload-url',
+      });
+      const res = await fetch('/api/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: blob.url, title, price, category, type: isVideo ? 'video' : 'image' })
+      });
       if (res.ok) {
         alert("Publie !");
         setPreview(null);
@@ -90,11 +95,12 @@ export default function Creations() {
         setPrice('');
         load();
       } else {
-        alert("Erreur serveur: " + res.status + " - " + (data.error || text.slice(0, 200)));
+        alert("Erreur save, reessaie");
       }
     } catch (e) {
-      alert("Erreur reseau detail: " + e.message);
+      alert("Erreur: " + e.message);
     }
+    setUploading(false);
   };
 
   const supprimer = async (c) => {
@@ -156,7 +162,9 @@ export default function Creations() {
           <select value={category} onChange={(e) => setCategory(e.target.value)} className="w-full border-2 border-gray-100 p-3.5 rounded-2xl mt-3">
             {['Robe', 'Ensemble', 'Jupe', 'Accessoire'].map((c) => <option key={c} value={c}>{c}</option>)}
           </select>
-          <button onClick={publier} className="w-full bg-black text-white p-4 rounded-2xl mt-4 font-bold">PUBLIER MA CREATION</button>
+          <button onClick={publier} disabled={uploading} className="w-full bg-black text-white p-4 rounded-2xl mt-4 font-bold disabled:opacity-50">
+            {uploading ? 'ENVOI EN COURS, PATIENTE...' : 'PUBLIER MA CREATION'}
+          </button>
           <button onClick={() => { setPreview(null); setPhoto(null); setIsVideo(false); }} className="w-full text-sm text-gray-400 mt-2">Changer de photo / video</button>
         </div>
       )}
