@@ -1,6 +1,6 @@
 export default function Footer() {
   return (
-    <footer>
+    <footer id="contact" className="footer">
       <h2 style={{ color: "#D4AF37" }}>SBL</h2>
       <p>SONFACK BRENDA LYNCIE</p>
       <p>L'élégance, au bout des doigts</p>
