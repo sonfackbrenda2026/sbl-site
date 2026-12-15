@@ -1,6 +1,6 @@
 export default function About() {
   return (
-    <section id="a propos">
+    <section id="apropos">
       <h2>À Propos de SBL</h2>
       <p style={{ maxWidth: "600px", margin: "0 auto", lineHeight: "1.8" }}>
         SBL, c'est l'atelier de <strong>SONFACK BRENDA LYNCIE</strong> à Douala.
