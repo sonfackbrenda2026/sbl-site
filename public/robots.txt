@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://sbl-site-ujxg.vercel.app/sitemap.xml
