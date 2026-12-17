@@ -1,3 +1,5 @@
+import PoserQuestion from ./components/PoserQuestion';
+import ContactEmail from './components/ContactEmail';
 import Livraison from './components/Livraison';
 import GuideMesures from './components/GuideMesures';
 import WhatsAppFloat from './components/WhatsAppFloat';
@@ -18,6 +20,8 @@ export default function App() {
       <Creations />
       <Livraison />
       <GuideMesures />
+      <PoserQuestion />
+      <ContactEmail />
       <Services />
       <Footer />
       <WhatsAppFloat />
