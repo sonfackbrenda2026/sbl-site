@@ -1,4 +1,4 @@
-import PoserQuestion from ./components/PoserQuestion';
+import PoserQuestion from './components/PoserQuestion';
 import ContactEmail from './components/ContactEmail';
 import Livraison from './components/Livraison';
 import GuideMesures from './components/GuideMesures';
