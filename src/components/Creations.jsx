@@ -127,7 +127,7 @@ export default function Creations() {
       <div className="text-center mb-8">
         <p className="text-[#C08A3E] tracking-[0.3em] text-xs font-bold uppercase">Collection Exclusive</p>
         <h2 className="text-4xl md:text-5xl font-serif font-bold mt-2">Nos Creations</h2>
-        <p className="text-gray-500 mt-2">Chaque piece est cousue a la main, avec amour a Douala</p>
+        <p className="text-gray-500 mt-2">Chaque piece est cousue a la main, avec amour a Nkongsamba</p>
         <div className="w-20 h-1 bg-[#C08A3E] mx-auto mt-4 rounded-full"></div>
       </div>
 
@@ -202,7 +202,7 @@ export default function Creations() {
             </div>
             <div className="p-4">
               <h3 className="font-serif font-bold text-lg leading-tight">{c.title}</h3>
-              <p className="text-gray-400 text-xs mt-1">S.B.L - Fait main a Douala</p>
+              <p className="text-gray-400 text-xs mt-1">S.B.L - Fait main a Nkongsamba</p>
               <a href={`https://wa.me/237673398425?text=${encodeURIComponent('Bonjour, je veux: ' + c.title)}`} className="block text-center bg-[#25D366] text-white py-2.5 rounded-full font-bold text-sm mt-3">Commander sur WhatsApp</a>
             </div>
           </div>

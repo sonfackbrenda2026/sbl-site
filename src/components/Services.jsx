@@ -2,7 +2,7 @@ export default function Services() {
   const services = [
     { titre: "👗 Confection", desc: "Création de vêtements de qualité, cousus avec soin." },
     { titre: "🤵 Création de costumes", desc: "Costumes élégants, sur-mesure pour hommes." },
-    { titre: "🚚 Livraison", desc: "Livraison rapide partout à Douala et au Cameroun." },
+    { titre: "🚚 Livraison", desc: "Livraison rapide partout à Nkongsamba et au Cameroun." },
     { titre: "✨ Location de vêtements", desc: "Loue une tenue chic pour ton événement." },
     { titre: "👧 Mode enfants", desc: "Petites tenues stylées pour les enfants." },
     { titre: "👩 Mode féminine", desc: "Robes, ensembles et tenues pour femmes." },

@@ -1,3 +1,5 @@
+import Livraison from './components/Livraison';
+import GuideMesures from './components/GuideMesures';
 import WhatsAppFloat from './components/WhatsAppFloat';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -14,6 +16,8 @@ export default function App() {
       <Hero />
       <About />
       <Creations />
+      <Livraison />
+      <GuideMesures />
       <Services />
       <Footer />
       <WhatsAppFloat />

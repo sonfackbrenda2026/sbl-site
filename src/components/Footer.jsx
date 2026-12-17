@@ -5,7 +5,7 @@ export default function Footer() {
       <p>SONFACK BRENDA LYNCIE</p>
       <p>L'élégance, au bout des doigts</p>
       <p style={{ marginTop: "20px" }}>
-        📍 Douala, Cameroun <br />
+        📍 Nkongsamba, Cameroun <br />
         📱 WhatsApp : <a href="https://wa.me/237673398425" style={{ color: "#D4AF37" }}>+237 673 39 84 25</a> <br />
         ✉️ sonfackbrendalyncie@gmail.com <br />
         ✉️ sonfackbrenda@outlook.fr
