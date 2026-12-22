@@ -1,5 +1,5 @@
-import Chatbot from "./components/Chatbot";
-import EnvoyerModels from "./components/EnvoyerModels";
+import Chatbot from './components/Chatbot';
+import EnvoyerModele from './components/EnvoyerModele';
 import PoserQuestion from './components/PoserQuestion';
 import ContactEmail from './components/ContactEmail';
 import Livraison from './components/Livraison';
@@ -20,7 +20,7 @@ export default function App() {
       <Hero />
       <About />
       <Creations />
-      <EnvoyerModels />
+      <EnvoyerModele />
       <Livraison />
       <GuideMesures />
       <PoserQuestion />
