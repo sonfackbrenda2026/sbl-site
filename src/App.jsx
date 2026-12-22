@@ -1,3 +1,4 @@
+import Chatbot from "./components/Chatbot";
 import EnvoyerModels from "./components/EnvoyerModels";
 import PoserQuestion from './components/PoserQuestion';
 import ContactEmail from './components/ContactEmail';
@@ -27,6 +28,7 @@ export default function App() {
       <Services />
       <Footer />
       <WhatsAppFloat />
+      <Chatbot />
     </div>
   );
 }
