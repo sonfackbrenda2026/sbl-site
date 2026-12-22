@@ -1,3 +1,4 @@
+import EnvoyerModels from "./components/EnvoyerModels";
 import PoserQuestion from './components/PoserQuestion';
 import ContactEmail from './components/ContactEmail';
 import Livraison from './components/Livraison';
@@ -18,6 +19,7 @@ export default function App() {
       <Hero />
       <About />
       <Creations />
+      <EnvoyerModels />
       <Livraison />
       <GuideMesures />
       <PoserQuestion />
