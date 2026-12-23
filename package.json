@@ -10,9 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@vercel/blob": "^0.23.4",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "@vercel/blob": "^0.23.0"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
