@@ -1,4 +1,4 @@
-import Galerie from "./components/Galerie";
+import Creations from "./components/Creations";
 import Chatbot from './components/Chatbot';
 import PoserQuestion from './components/PoserQuestion';
 import ContactEmail from './components/ContactEmail';
@@ -17,7 +17,7 @@ export default function App() {
     <div className="app">
       <Navbar />
       <Hero />
-      <Galerie />
+      <Creations />
       <About />
       <Livraison />
       <GuideMesures />
