@@ -1,5 +1,3 @@
-import PhotoSBL from "./PhotoSBL";
-
 export default function Hero() {
   return (
     <section style={{ background: "black", color: "white", padding: "28px 16px 32px", textAlign: "center" }}>
@@ -14,10 +12,6 @@ export default function Hero() {
       <p style={{ color: "#BBB", fontSize: "14px", margin: "0 0 20px" }}>
         Robes, ensembles, sur-mesure. Fait main à Nkongsamba.
       </p>
-
-      <div style={{ maxWidth: "380px", margin: "0 auto" }}>
-        <PhotoSBL src="/images/robe-doree.jpg" ratio="4 / 5" radius="22px" />
-      </div>
     </section>
   );
-}
+};
