@@ -18,8 +18,6 @@ export default function Hero() {
       <div style={{ maxWidth: "380px", margin: "0 auto" }}>
         <PhotoSBL src="/images/robe-doree.jpg" ratio="4 / 5" radius="22px" />
       </div>
-
-      </div>
     </section>
   );
 }
