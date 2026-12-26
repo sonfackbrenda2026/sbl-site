@@ -12,26 +12,13 @@ export default function Hero() {
       </h1>
 
       <p style={{ color: "#BBB", fontSize: "14px", margin: "0 0 20px" }}>
-        Robes, ensembles, sur-mesure. Fait main à Douala.
+        Robes, ensembles, sur-mesure. Fait main à Nkongsamba.
       </p>
 
       <div style={{ maxWidth: "380px", margin: "0 auto" }}>
         <PhotoSBL src="/images/robe-doree.jpg" ratio="4 / 5" radius="22px" />
       </div>
 
-      <div style={{ display: "flex", gap: "10px", justifyContent: "center", marginTop: "22px", flexWrap: "wrap" }}>
-        <a
-          href="#envoyer-modele"
-          style={{ background: "#C08A3E", color: "white", padding: "14px 22px", borderRadius: "30px", fontWeight: "800", textDecoration: "none", fontSize: "14px" }}
-        >
-          📸 Envoyer mon modèle
-        </a>
-        <a
-          href="#creations"
-          style={{ background: "white", color: "black", padding: "14px 22px", borderRadius: "30px", fontWeight: "800", textDecoration: "none", fontSize: "14px" }}
-        >
-          Voir les modèles
-        </a>
       </div>
     </section>
   );
