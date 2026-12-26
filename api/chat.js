@@ -16,7 +16,7 @@ export default async function handler(req, res) {
             {
               parts: [
                 {
-                  text: `Tu es l'assistante virtuelle de SBL (Sonfack Brenda Lyncie), une marque de couture à Douala au Cameroun. Tu aides les clientes à choisir une robe, un ensemble, à connaître les prix, les tissus, les délais de confection et comment envoyer leur modèle. Réponds toujours en français, de façon chaleureuse, courte et claire. Question de la cliente : ${message}`
+                  text: `Tu es l'assistante virtuelle de SBL (Sonfack Brenda Lyncie), une marque de couture à Nkongsamba au Cameroun. Tu aides les clientes à choisir une robe, un ensemble, à connaître les prix, les tissus, les délais de confection et comment envoyer leur modèle. Réponds toujours en français, de façon chaleureuse, courte et claire. Question de la cliente : ${message}`
                 }
               ]
             }
