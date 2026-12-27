@@ -19,7 +19,7 @@ export default function Chatbot() {
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: texte })
+         body: JSON.stringify({ message: texte })
       });
       const data = await res.json();
       const reponse = data.reply || data.text || "Désolé, je n'ai pas compris, réessaie.";
@@ -49,7 +49,7 @@ export default function Chatbot() {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 w-[360px] max-w-[92vw] bg-white rounded-2xl shadow-2xl border overflow-hidden flex flex-col">
+    <div className="fixed bottom-24 right-5 z-50 w-[360px] max-w-[92vw] bg-white rounded-2xl shadow-2xl border overflow-hidden flex flex-col">
       <div className="bg-pink-600 text-white px-4 py-3 flex items-start justify-between">
         <div>
           <p className="font-bold">SBL Assistant</p>
