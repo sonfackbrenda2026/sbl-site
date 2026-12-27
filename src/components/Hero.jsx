@@ -1,6 +1,6 @@
 export default function Hero() {
   return (
-    <section od="accueil" style={{ background: "black", color: "white", padding: "28px 16px 32px", textAlign: "center" }}>
+    <section id="accueil" style={{ background: "black", color: "white", padding: "28px 16px 32px", textAlign: "center" }}>
       <p style={{ color: "#C08A3E", letterSpacing: "3px", fontSize: "12px", fontWeight: "800", margin: 0 }}>
         ✦ SANS STRESS ✦
       </p>
