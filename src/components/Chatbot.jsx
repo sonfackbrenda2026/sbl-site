@@ -41,7 +41,7 @@ export default function Chatbot() {
     return (
       <button
         onClick={() => setOuvert(true)}
-        className="fixed bottom-5 right-5 z-50 bg-pink-600 hover:bg-pink-700 text-white w-14 h-14 rounded-full shadow-2xl text-2xl flex items-center justify-center"
+        className="fixed bottom-24 right-5 z-50 bg-pink-600 hover:bg-pink-700 text-white w-14 h-14 rounded-full shadow-2xl text-2xl flex items-center justify-center"
       >
         💬
       </button>
