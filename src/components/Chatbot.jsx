@@ -41,7 +41,7 @@ export default function Chatbot() {
     return (
       <button
         onClick={() => setOuvert(true)}
-        className="fixed bottom-5 left-5 z-50 bg-yellow-500text-black font-bold-5 py-3 rounded-full shadow-2xl  flex items-center gap-2"
+        className="fixed bottom-20 left-5 z-50 bg-yellow-500text-black font-bold-5 py-3 rounded-full shadow-2xl  flex items-center gap-2"
       >
         💬Discuter avec SBL
       </button>
@@ -49,7 +49,7 @@ export default function Chatbot() {
   }
 
   return (
-    <div className="fixed bottom-5 left-5 z-50 w-[360px] max-w-[92vw] bg-white rounded-2xl shadow-2xl border overflow-hidden flex flex-col">
+    <div className="fixed bottom-20 left-5 z-50 w-[360px] max-w-[92vw] bg-white rounded-2xl shadow-2xl border overflow-hidden flex flex-col">
       <div className="bg-pink-600 text-white px-4 py-3 flex items-start justify-between">
         <div>
           <p className="font-bold">SBL Assistant</p>
