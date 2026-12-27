@@ -41,7 +41,7 @@ export default function Chatbot() {
     return (
       <button
         onClick={() => setOuvert(true)}
-        className="fixed bottom-5 left-5 z-50 bg-[#C9A227] hover:bg-pink-700 text-black font-bold-5 py-3 rounded-full shadow-2xl shadow-yellow-500/50 border-black flex items-center gap-2"
+        className="fixed bottom-5 left-5 z-50 bg-[#C9A227]  text-black font-bold-5 py-3 rounded-full shadow-2xl shadow-yellow-500/50 border-black flex items-center gap-2"
       >
         💬Discuter avec SBL
       </button>
