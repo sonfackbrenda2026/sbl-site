@@ -25,8 +25,8 @@ export default function App() {
       <ContactEmail />
       <Services />
       <Footer />
-      <WhatsAppFloat />
       <Chatbot />
+      <WhatsAppFloat />
     </div>
   );
 }
